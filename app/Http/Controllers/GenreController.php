@@ -12,7 +12,8 @@ class GenreController extends Controller
      */
     public function index()
     {
-        //
+        $genres = genre::get();
+        return view("genre.index", compact("genres"));
     }
 
     /**
@@ -20,7 +21,7 @@ class GenreController extends Controller
      */
     public function create()
     {
-        //
+        return view("genre.create");
     }
 
     /**
@@ -28,7 +29,14 @@ class GenreController extends Controller
      */
     public function store(Request $request)
     {
-        //
+        request()->validate([
+            "name"=>"required|max:15|regex:/^[a-zA-Z]+$/"
+        ]);
+
+        genre::create([
+            "name"=>request("name")
+        ]);
+        return redirect()->route('genre.index');
     }
 
     /**
@@ -44,7 +52,8 @@ class GenreController extends Controller
      */
     public function edit(genre $genre)
     {
-        //
+        $genre = genre::findOrFail($genre->id);
+        return view("genre.edit", compact("genre"));
     }
 
     /**
@@ -52,7 +61,15 @@ class GenreController extends Controller
      */
     public function update(Request $request, genre $genre)
     {
-        //
+        request()->validate([
+            "name"=>"required|max:15|regex:/^[a-zA-Z]+$/"
+        ]);
+
+        $genre = genre::findOrFail($genre->id);
+        $genre->update([
+            "name"=>request("name")
+        ]);
+        return redirect()->route('genre.index');
     }
 
     /**

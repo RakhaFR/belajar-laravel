@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\genre;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -12,6 +13,6 @@ class GenreSeeder extends Seeder
      */
     public function run(): void
     {
-        //
+        genre::factory()->count(10)->create();
     }
 }

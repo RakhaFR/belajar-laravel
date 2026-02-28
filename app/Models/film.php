@@ -11,6 +11,13 @@ class film extends Model
     use HasFactory;
 
     protected $fillable = [
-        ""
+        "title",
+        "description",
+        "imagePage",
+        "genre_id"
     ];
+
+    public function genre() {
+        return  $this->belongsTo(genre::class);
+    }
 }
